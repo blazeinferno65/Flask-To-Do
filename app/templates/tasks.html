@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Tasks{% endblock %}
+
+{% block content %}
+<div class="task-box">
+  <div class="task-header">
+    <h2 class="title">Your Tasks</h2>
+    <button id="darkModeToggle">
+      <img src="{{ url_for('static', filename='images/night-mode.png') }}" alt="">
+    </button>
+  </div>
+
+  <form action="{{ url_for('tasks.add_task') }}" method="POST" class="task-form">
+    <input type="text" name="title" placeholder="Add new task..." required />
+    <button type="submit" class="btn">Add</button>
+  </form>
+
+  <div class="filter-buttons">
+    <a href="{{ url_for('tasks.view_tasks') }}" class="filter-btn">All</a>
+    <a href="{{ url_for('tasks.view_tasks') }}?status=pending" class="filter-btn">Pending</a>
+    <a href="{{ url_for('tasks.view_tasks') }}?status=working" class="filter-btn">Working</a>
+    <a href="{{ url_for('tasks.view_tasks') }}?status=done" class="filter-btn">Done</a>
+  </div>
+
+  {% if tasks %}
+  <form method="POST" action="{{ url_for('tasks.clear_tasks') }}">
+    <button type="submit" class="btn btn-clear">Clear All Tasks</button>
+  </form>
+  <br>
+
+  <div class="task-list">
+    {% for task in tasks %}
+    <div class="task-card {{ task.status|lower }}">
+      <div class="task-info">
+        <h3 class="task-title">{{ loop.index }}. {{ task.title }}</h3>
+        <span class="badge {{ task.status|lower }}">{{ task.status }}</span>
+      </div>
+      <form method="POST" action="{{ url_for('tasks.toggle_status', task_id=task.id) }}">
+        <select name="status" onchange="this.form.submit()" class="status-select">
+          <option value="pending" {% if task.status == 'pending' %}selected{% endif %}>Pending</option>
+          <option value="working" {% if task.status == 'working' %}selected{% endif %}>Working</option>
+          <option value="done" {% if task.status == 'done' %}selected{% endif %}>Done</option>
+        </select>
+      </form>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+    <p>No tasks yet. Add one above!</p>
+  {% endif %}
+</div>
+
+<script>
+  document.getElementById('darkModeToggle').onclick = function () {
+    document.body.classList.toggle('dark');
+    localStorage.setItem('darkMode', document.body.classList.contains('dark'));
+  };
+
+  // On load
+  if (localStorage.getItem('darkMode') === 'true') {
+    document.body.classList.add('dark');
+  }
+</script>
+{% endblock %}

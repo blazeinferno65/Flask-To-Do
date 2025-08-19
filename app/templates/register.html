@@ -1,0 +1,27 @@
+{% extends "auth_base.html" %}
+{% block title %}Register{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+  <div class="auth-left" style="background-image: url('{{ url_for('static', filename='images/register.gif') }}');">
+    <div class="auth-text">
+      
+    </div>
+  </div>
+  <div class="auth-right">
+    <form method="POST" class="auth-form">
+      <input type="text" name="username" placeholder="Username" required />
+      <input type="password" name="password" placeholder="Password" required />
+      <button type="submit" id="reg-btn" class="btn primary">
+        
+       <img src="{{ url_for('static', filename='images/pokeball.png') }}" alt=""> Register</button>
+      <div class="divider">or</div>
+      <button type="button" class="btn google" onclick="window.location.href='{{ url_for('auth.google_login') }}'">
+      <img src="https://developers.google.com/identity/images/g-logo.png" alt="Google logo" width="20" style="margin-right: 10px;">
+      Signup with Google
+      </button>
+      <p class="switch">Already have an account? <a href="{{ url_for('auth.login') }}">Login</a></p>
+    </form>
+  </div>
+</div>
+{% endblock %}
